@@ -2,6 +2,7 @@
 
 const express = require('express');
 const { getWallet } = require('../store/chainStore');
+const { serializeNumeric } = require('../utils/serialize');
 
 const router = express.Router();
 
@@ -15,10 +16,11 @@ router.get('/:address', (req, res) => {
   if (!wallet) {
     return res.status(404).json({ error: 'Wallet not found' });
   }
-  // TODO: Candidate - return balance as string (BigInt is not JSON-serializable)
+  
+  // Coerce BigInt to string to preserve precision and ensure JSON-safe response
   res.json({
     address: address.toLowerCase(),
-    balance: wallet.balance,
+    balance: serializeNumeric(wallet.balance),
     nonce: wallet.nonce
   });
 });
