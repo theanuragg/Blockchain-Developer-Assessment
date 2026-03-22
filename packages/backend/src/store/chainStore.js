@@ -1,5 +1,7 @@
 'use strict';
 
+const { CONTRACT_OWNER } = require('../config');
+
 // In-memory chain state for assessment (no real blockchain)
 const state = {
   blocks: [],
@@ -29,7 +31,8 @@ function setContract(address, data) {
 function seed() {
   setWallet('0xabc', { balance: 1000n, nonce: 0 });
   setWallet('0xdef', { balance: 500n, nonce: 0 });
-  setContract('0xcontract1', { balance: 0n, owner: '0xabc', name: 'TokenVault' });
+  // Owner address is sourced from configuration to ensure explicit ownership model
+  setContract('0xcontract1', { balance: 0n, owner: CONTRACT_OWNER.toLowerCase(), name: 'TokenVault' });
   state.blocks.push({ number: 1, hash: '0xblock1', timestamp: Date.now() });
 }
 
