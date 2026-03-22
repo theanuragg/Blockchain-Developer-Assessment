@@ -35,7 +35,7 @@ export const api = {
     }),
 
   getBlocks: (limit?: number) =>
-    request<{ blocks: Array<{ number: number; hash: string; timestamp: number }> }>(
+    request<Array<{ number: number; hash: string; timestamp: number }>>(
       limit != null ? `/chain/blocks?limit=${limit}` : '/chain/blocks'
     ),
 
