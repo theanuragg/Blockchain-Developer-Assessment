@@ -12,8 +12,9 @@ export function ChainSection() {
     setError(null);
     setLoading(true);
     try {
-      const data = await api.getBlocks();
-      setBlocks(data.blocks);
+      // Pass the limit to get only the latest blocks — ensures the frontend receives correct slice
+      const data = await api.getBlocks(limit);
+      setBlocks(Array.isArray(data) ? data : []);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to fetch blocks');
     } finally {
