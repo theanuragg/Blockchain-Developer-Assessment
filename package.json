@@ -29,8 +29,8 @@
   },
   "description": "Full-stack blockchain developer assessment (smart contracts & APIs)",
   "scripts": {
-    "dev": "node scripts/dev.js",
-    "build": "npm run build --workspace=frontend && npm run build --workspace=backend"
+    "dev": "node init && node scripts/dev.js",
+    "build": "node init && npm run build --workspace=frontend && npm run build --workspace=backend"
   },
   "workspaces": [
     "packages/frontend",

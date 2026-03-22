@@ -5,9 +5,9 @@
   "type": "commonjs",
   "main": "src/index.js",
   "scripts": {
-    "dev": "node src/index.js",
-    "start": "node src/index.js",
-    "build": "node -e \"console.log('Backend has no build step')\""
+    "dev": "node init && node src/index.js",
+    "start": "node init && node src/index.js",
+    "build": "node init && node -e \"console.log('Backend has no build step')\""
   },
   "dependencies": {
     "cors": "^2.8.5",

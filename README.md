@@ -60,22 +60,24 @@
 
 ### Wallet Domain
 - **Balance Retrieval** — Fetches high-precision wallet balances.
-- **Status**: ✅ Implemented + Tested (Manual)
+- **Status**: Implemented + Tested (Manual)
 - **Behavioral contract**: Returns BigInt-safe string representation to prevent precision loss in transit.
 
 ### Contract Domain (TokenVault)
 - **Token Deposit** — Transfers simulated tokens from wallet to contract.
-- **Status**: ✅ Implemented + Tested (Manual)
+- **Status**: Implemented + Tested (Manual)  
 - **Behavioral contract**: Atomically updates both wallet and contract state.
 - **Token Withdrawal** — Transfers tokens from contract to wallet.
-- **Status**: ✅ Implemented + Tested (Manual)
+- **Status**: Implemented + Tested (Manual)
 - **Behavioral contract**: Enforces strict ownership check; only the designated owner can withdraw.
 - **Balance Tracking** — Real-time tracking of contract-held assets.
-- **Status**: ✅ Implemented + Tested (Manual)
+- **Status**: Implemented + Tested (Manual)
+
+
 
 ### Chain Domain
 - **Latest Block Retrieval** — Returns the most recent block activity.
-- **Status**: ✅ Implemented + Tested (Manual)
+- **Status**: Implemented + Tested (Manual)
 - **Behavioral contract**: Guarantees tail-slice order (latest N blocks) with upper-bound limits to prevent DoS.
 
 ---
@@ -358,24 +360,3 @@ npm run build --workspace=backend
 - **Throughput targets**: Designed for low-latency assessment interactions (< 50ms per request).
 - **Little's Law analysis**: With negligible processing time (W) and low request rate (λ), queue depth (L) remains near zero in all assessment scenarios.
 - **Horizontal scaling**: Backend is currently stateful (in-memory). Scaling requires moving state to a shared store like Redis.
-
----
-
-## 14. CONTRIBUTING
-
-- Follow [Conventional Commits](https://www.conventionalcommits.org/).
-- Ensure minimum diff for every pull request.
-- All new features must include an update to the [Verification Protocol](#92-running-tests).
-
----
-
-## 15. CHANGELOG & ROADMAP
-
-- **v1.0.0**: Initial stable release with full serialization fixes, ownership controls, and tail-slice block retrieval.
-- **Next Milestone**: Persistent state storage (SQLite/JSON file).
-
----
-
-## 16. LICENSE & ACKNOWLEDGEMENTS
-
-MIT License. Developed for the Blockchain Developer Assessment.
